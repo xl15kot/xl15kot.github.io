@@ -225,24 +225,26 @@ body:not(.light) .switch .knob { left: 21px; background: var(--bg); }
       </div>
     </article>
 
-    <article class="app-card" data-app="avenotes" data-cat="desktop">
-      <div class="app-icon">N</div>
+    <article class="app-card" data-app="avescreen" data-cat="desktop">
+      <div class="app-icon">S</div>
       <div class="app-title-row">
-        <span class="app-title">AveNotes</span>
+        <span class="app-title">AveScreen</span>
         <span class="app-version">v1.0</span>
-        <span class="tag dev">в разработке</span>
       </div>
       <p class="app-desc">
-        Минималистичные заметки с Markdown, тегами и синхронизацией
-        через локальную папку. Работает офлайн и не требует аккаунта.
+        Лёгкий инструмент для скриншотов: выделение области, аннотации
+        (перо, стрелка, рамка, маркер, размытие, текст), копирование и
+        сохранение. Горячая клавиша, трей, светлая/тёмная тема.
       </p>
       <div class="app-tags">
+        <span class="tag">python</span>
+        <span class="tag">pyqt5</span>
         <span class="tag">desktop</span>
-        <span class="tag">markdown</span>
-        <span class="tag">offline</span>
+        <span class="tag">screenshot</span>
       </div>
       <div class="app-footer">
         <span class="meta">Windows · Linux</span>
+        <a class="btn-soft" href="https://github.com/xl15kot/AveScreen" target="_blank" rel="noopener">GitHub</a>
       </div>
     </article>
 
@@ -335,6 +337,8 @@ navButtons.forEach(btn => {
 function openApp(name) {
   if (name === "pybotgram") {
     window.open("https://github.com/xl15kot/PyBotGram", "_blank", "noopener");
+  } else if (name === "avescreen") {
+    window.open("https://github.com/xl15kot/AveScreen", "_blank", "noopener");
   }
 }
 
