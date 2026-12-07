@@ -3,674 +3,347 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AveBas — Indie Dev</title>
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛠</text></svg>">
+<title>Avebas Apps</title>
+<link rel="icon" type="image/png" href="ico.png">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Inter:wght@400;600;800&display=swap');
+:root {
+  --bg: #0C0C0D; --surface: #151517; --surface2: #1F1F22; --border: #2A2A2E;
+  --fg: #ECECEE; --fg2: #85858C;
+  --ok: #4ADE80; --warn: #FBBF24; --err: #F87171; --cmd: #8AB4F8;
+  --font: "Inter", "Segoe UI Variable", "Segoe UI", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", "SF Mono", Consolas, Menlo, monospace;
+}
+body.light {
+  --bg: #FFFFFF; --surface: #F5F5F6; --surface2: #EAEAEC; --border: #DEDEE1;
+  --fg: #111113; --fg2: #76767E;
+  --ok: #16A34A; --warn: #B45309; --err: #DC2626; --cmd: #2563EB;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: var(--font); font-size: 10pt; }
+body {
+  background: var(--bg); color: var(--fg);
+  min-height: 100vh; display: flex; flex-direction: column;
+  transition: background .2s, color .2s;
+}
+button { background: transparent; border: none; color: var(--fg); cursor: pointer; font-family: inherit; }
+a { color: var(--cmd); text-decoration: none; }
+a:hover { text-decoration: underline; }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+.top {
+  display: flex; align-items: center; justify-content: center;
+  gap: 10px;
+  padding: 24px 32px 0 32px;
+  max-width: 1080px; margin: 0 auto; width: 100%;
+  position: relative;
+}
+.top .top-center {
+  display: flex; align-items: center; gap: 10px;
+}
+.brand-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  object-fit: cover; flex: 0 0 28px;
+  border: 1px solid var(--border);
+  display: block;
+}
+.brand { font-size: 15pt; font-weight: 600; }
+.version { color: var(--fg2); margin-left: -7px; font-weight: 600; position: relative; top: 3px; }
 
-  html { scroll-behavior: smooth; }
+.theme-bar {
+  max-width: 1080px; margin: 2px auto 0; width: 100%;
+  padding: 0 32px;
+  display: flex; align-items: center; justify-content: flex-end; gap: 8px;
+  color: var(--fg2); font-size: 8pt;
+}
+.switch {
+  width: 40px; height: 22px; border-radius: 11px; flex: 0 0 40px;
+  background: var(--surface); border: 1px solid var(--border);
+  position: relative; cursor: pointer; padding: 0;
+  transition: background .2s, border-color .2s;
+}
+.switch .knob {
+  position: absolute; top: 50%; left: 3px;
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--fg2); transform: translateY(-50%);
+  transition: left .2s, background .2s;
+}
+body:not(.light) .switch { background: var(--fg); border-color: transparent; }
+body:not(.light) .switch .knob { left: 21px; background: var(--bg); }
 
-  body {
-    background: #07070d;
-    color: #e0e0e0;
-    font-family: 'Inter', sans-serif;
-    line-height: 1.6;
-    overflow-x: hidden;
-  }
+.hline {
+  height: 1px; background: var(--border);
+  max-width: 1080px; margin: 18px auto 0; width: calc(100% - 64px);
+  transition: background .2s;
+}
 
-  canvas#particles {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    pointer-events: none;
-    z-index: 0;
-  }
+.container { max-width: 1080px; margin: 0 auto; padding: 20px 32px 48px; width: 100%; flex: 1; }
 
-  .content {
-    position: relative;
-    z-index: 1;
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 80px 24px 40px;
-  }
+.nav {
+  display: flex; gap: 28px; padding: 16px 0 0 0;
+}
+.nav button {
+  color: var(--fg2); padding: 8px 0;
+  border-bottom: 2px solid transparent; font-size: 10pt;
+  transition: color .2s, border-color .2s;
+}
+.nav button:hover { color: var(--fg); }
+.nav button.active { color: var(--fg); border-bottom: 2px solid var(--fg); }
 
-  .lang-switch {
-    position: fixed;
-    top: 20px;
-    right: 24px;
-    z-index: 10;
-    display: flex;
-    gap: 4px;
-    opacity: 0;
-    animation: fadeSlide 0.8s ease 0.2s forwards;
-  }
+.section-head {
+  display: flex; align-items: baseline; justify-content: space-between;
+  margin: 20px 0 14px; gap: 12px; flex-wrap: wrap;
+}
+.section-label {
+  color: var(--fg2); font-size: 8pt; font-weight: 600;
+  text-transform: uppercase; letter-spacing: .5px;
+}
+.section-head span { color: var(--fg2); font-size: 8.5pt; }
 
-  .lang-btn {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    padding: 6px 14px;
-    border-radius: 8px;
-    border: 1px solid #222;
-    background: transparent;
-    color: #555;
-    cursor: pointer;
-    transition: all .3s;
-  }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 16px;
+}
+.app-card {
+  background: var(--surface);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  padding: 20px;
+  display: flex; flex-direction: column; gap: 12px;
+  transition: border-color .15s, background .2s;
+  cursor: pointer;
+  position: relative;
+}
+.app-card:hover { border-color: var(--border); }
+.app-icon {
+  width: 48px; height: 48px; border-radius: 12px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 20pt; font-weight: 600; flex: 0 0 48px;
+}
+.app-title-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.app-title { font-size: 12pt; font-weight: 600; }
+.app-version {
+  font-size: 7.5pt; color: var(--fg2); font-family: var(--mono);
+  background: var(--surface2); padding: 2px 8px; border-radius: 20px;
+}
+.app-desc { color: var(--fg2); line-height: 1.55; flex: 1; font-size: 9pt; }
+.app-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+.tag {
+  font-size: 7.5pt; color: var(--fg2); font-family: var(--mono);
+  background: var(--surface2); padding: 3px 8px; border-radius: 20px;
+}
+.tag.dev {
+  color: var(--warn); font-family: var(--font);
+  border: 1px solid var(--warn);
+  background: transparent;
+}
+.app-footer {
+  display: flex; align-items: center; gap: 12px;
+  padding-top: 12px; border-top: 1px solid var(--border);
+}
+.app-footer .meta { color: var(--fg2); font-size: 8pt; flex: 1; }
 
-  .lang-btn:hover { color: #ddd; border-color: #3a3a5e; }
-  .lang-btn.active { color: #e0e0ff; border-color: #4a4a7a; background: #0d0d18; }
+.btn-soft {
+  background: var(--surface2); color: var(--fg);
+  border-radius: 9px; padding: 8px 18px;
+  transition: background .15s, color .15s;
+  white-space: nowrap; font-size: 9pt;
+}
+.btn-soft:hover { color: var(--fg2); }
 
-  .tag {
-    display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: #555;
-    border: 1px solid #222;
-    padding: 4px 14px;
-    border-radius: 20px;
-    margin-bottom: 20px;
-    letter-spacing: 0.5px;
-  }
+.footer {
+  border-top: 1px solid var(--border);
+  padding: 22px 32px;
+  max-width: 1080px; margin: 0 auto; width: 100%;
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; flex-wrap: wrap;
+  color: var(--fg2); font-size: 8pt;
+}
+.footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.footer-links a { color: var(--fg2); }
+.footer-links a:hover { color: var(--fg); text-decoration: none; }
 
-  h1 {
-    font-size: clamp(36px, 8vw, 56px);
-    font-weight: 800;
-    letter-spacing: -2px;
-    margin-bottom: 6px;
-    color: #fff;
-    min-height: 1.2em;
-  }
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; margin: 2px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; min-height: 28px; }
+::-webkit-scrollbar-thumb:hover { background: var(--fg2); }
 
-  .subtitle {
-    font-size: 16px;
-    color: #666;
-    margin-bottom: 48px;
-    min-height: 1.5em;
-  }
-
-  .subtitle::after { content: '|'; animation: blink 1s step-end infinite; color: #555; }
-  .subtitle.done::after,
-  .type-done::after { display: none; }
-
-  @keyframes blink { 50% { opacity: 0; } }
-  @keyframes fadeSlide {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .section-title {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    font-weight: 700;
-    color: #444;
-    text-transform: uppercase;
-    letter-spacing: 2px;
-    margin-bottom: 20px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .section-title::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: linear-gradient(90deg, #222, transparent);
-  }
-
-  .about { margin-bottom: 56px; }
-  .about p {
-    color: #888;
-    font-size: 15px;
-    margin-bottom: 12px;
-    min-height: 1.5em;
-  }
-  .about a { color: #77aaff; text-decoration: none; border-bottom: 1px dashed #334; transition: color .3s; }
-  .about a:hover { color: #aaccff; }
-
-  .project {
-    background: #0d0d18;
-    border: 1px solid #181828;
-    border-radius: 16px;
-    padding: 24px;
-    margin-bottom: 16px;
-    transition: all .4s cubic-bezier(.22,1,.36,1);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .project::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    background: radial-gradient(600px circle at var(--mx) var(--my), rgba(100,100,255,.06), transparent);
-    opacity: 0;
-    transition: opacity .5s;
-    pointer-events: none;
-  }
-
-  .project:hover::before { opacity: 1; }
-  .project:hover {
-    border-color: #2a2a50;
-    transform: translateY(-3px);
-    box-shadow: 0 8px 40px rgba(60,60,120,.15);
-  }
-
-  .project.minimized { max-height: 0; padding: 0 24px; margin-bottom: 0; border-width: 0; overflow: hidden; transition: all .6s cubic-bezier(.22,1,.36,1); }
-  .project.expanded { max-height: 600px; border-width: 1px; }
-
-  .project h3 { font-size: 18px; font-weight: 700; margin-bottom: 8px; }
-  .project h3 a { color: #ddd; text-decoration: none; transition: color .3s; }
-  .project h3 a:hover { color: #88aaff; }
-  .project p { color: #777; font-size: 14px; margin-bottom: 14px; min-height: 1.2em; }
-
-  .meta { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-
-  .lang-tag {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    background: #14141f;
-    color: #77a;
-    padding: 3px 12px;
-    border-radius: 10px;
-    border: 1px solid #1e1e30;
-  }
-
-  .status {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 3px 12px;
-    border-radius: 10px;
-  }
-
-  .status.active { background: #0a1a12; color: #3c8; border: 1px solid #1a2a22; }
-  .status.stale { background: #1a120a; color: #c84; border: 1px solid #2a221a; }
-
-  .date {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: #555;
-  }
-
-  .release { margin-top: 14px; padding-top: 14px; border-top: 1px solid #181828; }
-
-  .release-tag {
-    display: inline-block;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    font-weight: 700;
-    color: #7af;
-    background: #0d0d20;
-    border: 1px solid #1a1a40;
-    padding: 2px 10px;
-    border-radius: 6px;
-    margin-right: 8px;
-  }
-
-  .release-date { font-size: 12px; color: #666; }
-  .release.latest { border-top-color: #1a2a30; }
-  .release.latest .release-tag { color: #4e8; border-color: #1a3a2a; }
-
-  .badge-latest {
-    font-size: 10px;
-    background: #0a1a12;
-    color: #3c8;
-    padding: 1px 8px;
-    border-radius: 8px;
-    margin-left: 6px;
-    border: 1px solid #1a2a22;
-    font-family: 'JetBrains Mono', monospace;
-  }
-
-  .loading-text { font-size: 14px; color: #444; font-family: 'JetBrains Mono', monospace; min-height: 1.5em; }
-
-  #feedback { margin: 48px 0; }
-
-  .feedback-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
-
-  .fb-btn {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: #ccc;
-    text-decoration: none;
-    padding: 10px 20px;
-    border: 1px solid #2a2a40;
-    border-radius: 12px;
-    background: #0d0d18;
-    transition: all .3s cubic-bezier(.22,1,.36,1);
-  }
-
-  .fb-btn:hover {
-    color: #fff;
-    border-color: #4a4a7a;
-    background: #14142a;
-    transform: translateY(-2px);
-    box-shadow: 0 6px 24px rgba(60,60,150,.15);
-  }
-
-  .links {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-top: 48px;
-  }
-
-  .links a {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: #777;
-    text-decoration: none;
-    padding: 8px 18px;
-    border: 1px solid #222;
-    border-radius: 8px;
-    transition: all .3s;
-  }
-
-  .links a:hover {
-    color: #ddd;
-    border-color: #3a3a5e;
-    background: #0d0d18;
-    box-shadow: 0 0 24px rgba(60,60,120,.08);
-  }
-
-  footer {
-    text-align: center;
-    color: #333;
-    font-size: 12px;
-    margin-top: 80px;
-    padding: 20px 0 40px;
-    border-top: 1px solid #111;
-  }
-
-  .glow {
-    position: fixed;
-    width: 500px; height: 500px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(60,60,150,.08), transparent 70%);
-    pointer-events: none;
-    z-index: 0;
-    transform: translate(-50%, -50%);
-    transition: all .3s ease;
-  }
-
-  @media (max-width: 600px) {
-    .content { padding: 60px 16px 40px; }
-    h1 { font-size: 32px; letter-spacing: -1px; }
-    .subtitle { font-size: 14px; margin-bottom: 32px; }
-    .about p { font-size: 14px; }
-    .lang-switch { top: 12px; right: 12px; }
-    .lang-btn { font-size: 11px; padding: 4px 10px; }
-    .project { padding: 16px; }
-    .fb-btn { font-size: 12px; padding: 8px 14px; }
-    .links a { font-size: 12px; padding: 6px 14px; }
-  }
+@media (max-width: 640px) {
+  .top, .theme-bar, .container, .footer { padding-left: 16px; padding-right: 16px; }
+  .hline { width: calc(100% - 32px); }
+  .app-card { padding: 16px; }
+  .nav { gap: 18px; }
+  .brand-avatar { width: 24px; height: 24px; flex-basis: 24px; }
+}
 </style>
 </head>
 <body>
 
-<div class="glow" id="glow"></div>
-<canvas id="particles"></canvas>
-
-<div class="lang-switch" id="langSwitch">
-  <button class="lang-btn active" data-lang="ru">RU</button>
-  <button class="lang-btn" data-lang="en">EN</button>
+<div class="top">
+  <div class="top-center">
+    <img src="ico.png" alt="Avebas" class="brand-avatar">
+    <span class="brand">Avebas</span><span class="version">apps</span>
+  </div>
 </div>
 
-<div class="content">
-  <div class="tag" id="tag"></div>
-  <h1>AveBas</h1>
-  <div class="subtitle" id="subtitle"></div>
-
-  <div class="about" id="about">
-    <div class="section-title" id="about-title"></div>
-    <p id="about-line1"></p>
-    <p id="about-line2"></p>
-    <p id="about-line3"></p>
-    <p id="about-line4"></p>
-    <p id="about-line5"></p>
-  </div>
-
-  <div class="section-title" id="projects-title"></div>
-  <div id="projects">
-    <p class="loading-text" id="loading-text">загрузка...</p>
-  </div>
-
-  <div id="feedback">
-    <div class="section-title" id="feedback-title"></div>
-    <p id="feedback-line1"></p>
-    <div class="feedback-btns" id="feedback-btns"></div>
-  </div>
-
-  <div class="links" id="links"></div>
-  <footer id="footer"></footer>
+<div class="theme-bar">
+  <span>Тема</span>
+  <button class="switch" id="themeSwitch" title="Переключить тему"><span class="knob"></span></button>
 </div>
+
+<div class="hline"></div>
+
+<main class="container">
+
+  <div class="nav">
+    <button class="active" data-filter="all">Все</button>
+    <button data-filter="desktop">Desktop</button>
+    <button data-filter="telegram">Telegram</button>
+  </div>
+
+  <div class="grid" id="appGrid">
+
+    <article class="app-card" data-app="avebot" data-cat="desktop telegram">
+      <div class="app-icon">A</div>
+      <div class="app-title-row">
+        <span class="app-title">AveBot</span>
+        <span class="app-version">v1.0</span>
+        <span class="tag dev">в разработке</span>
+      </div>
+      <p class="app-desc">
+        Telegram-бот с модульной системой команд, статистикой вызовов
+        и чистым интерфейсом на PyQt5. Светлая, тёмная и системная темы.
+      </p>
+      <div class="app-tags">
+        <span class="tag">python</span>
+        <span class="tag">pyqt5</span>
+        <span class="tag">telegram</span>
+        <span class="tag">desktop</span>
+      </div>
+      <div class="app-footer">
+        <span class="meta">Windows · Linux</span>
+      </div>
+    </article>
+
+    <article class="app-card" data-app="avenotes" data-cat="desktop">
+      <div class="app-icon">N</div>
+      <div class="app-title-row">
+        <span class="app-title">AveNotes</span>
+        <span class="app-version">v1.4</span>
+        <span class="tag dev">в разработке</span>
+      </div>
+      <p class="app-desc">
+        Минималистичные заметки с Markdown, тегами и синхронизацией
+        через локальную папку. Работает офлайн и не требует аккаунта.
+      </p>
+      <div class="app-tags">
+        <span class="tag">desktop</span>
+        <span class="tag">markdown</span>
+        <span class="tag">offline</span>
+      </div>
+      <div class="app-footer">
+        <span class="meta">Windows · Linux</span>
+      </div>
+    </article>
+
+    <article class="app-card" data-app="pybotgram" data-cat="telegram desktop">
+      <div class="app-icon">P</div>
+      <div class="app-title-row">
+        <span class="app-title">PyBotGram</span>
+        <span class="app-version">v0.3 beta</span>
+      </div>
+      <p class="app-desc">
+        Terminal Telegram bot client. Рекомендуется для Linux;
+        на Windows внешний вид может отличаться. Токен вводится
+        при первом запуске и сохраняется для дальнейшего использования.
+      </p>
+      <div class="app-tags">
+        <span class="tag">python</span>
+        <span class="tag">terminal</span>
+        <span class="tag">telegram</span>
+        <span class="tag">beta</span>
+      </div>
+      <div class="app-footer">
+        <span class="meta">Linux · Windows</span>
+        <a class="btn-soft" href="https://github.com/xl15kot/PyBotGram" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="footer-links">
+    <a href="https://github.com/xl15kot">GitHub</a>
+    <a href="https://t.me/+0e1BRy6HfkQ3YjQy" target="_blank" rel="noopener">ТГК</a>
+  </div>
+</footer>
 
 <script>
-  const glow = document.getElementById('glow');
-  document.addEventListener('mousemove', e => {
-    glow.style.left = e.clientX + 'px';
-    glow.style.top = e.clientY + 'px';
+const body = document.body;
+const themeSwitch = document.getElementById("themeSwitch");
+const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+
+function systemIsDark() { return prefersDark ? prefersDark.matches : true; }
+function applyTheme() {
+  const saved = (() => { try { return localStorage.getItem("avebas-theme"); } catch (e) { return null; } })();
+  if (saved === "light") body.classList.add("light");
+  else if (saved === "dark") body.classList.remove("light");
+  else body.classList.toggle("light", !systemIsDark());
+}
+applyTheme();
+
+themeSwitch.addEventListener("click", () => {
+  const isLight = body.classList.contains("light");
+  body.classList.toggle("light", !isLight);
+  try { localStorage.setItem("avebas-theme", !isLight ? "light" : "dark"); } catch (e) {}
+});
+if (prefersDark) {
+  prefersDark.addEventListener("change", () => {
+    try { if (localStorage.getItem("avebas-theme")) return; } catch (_) {}
+    applyTheme();
   });
+}
 
-  const canvas = document.getElementById('particles');
-  const ctx = canvas.getContext('2d');
-  let particles = [];
+const navButtons = document.querySelectorAll(".nav button");
+const appCards = [...document.querySelectorAll(".app-card")];
+const countLabel = document.getElementById("countLabel");
 
-  function resize() {
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  for (let i = 0; i < 100; i++) {
-    particles.push({
-      x: Math.random() * canvas.width, y: Math.random() * canvas.height,
-      r: Math.random() * 2 + 0.5,
-      dx: (Math.random() - 0.5) * 0.4, dy: (Math.random() - 0.5) * 0.4,
-      a: Math.random() * Math.PI * 2, s: Math.random() * 0.01 + 0.005
-    });
-  }
-
-  function drawParticles() {
-    ctx.clearRect(0, 0, canvas.width, canvas.height);
-    for (const p of particles) {
-      p.x += p.dx; p.y += p.dy;
-      if (p.x < 0) p.x = canvas.width; if (p.x > canvas.width) p.x = 0;
-      if (p.y < 0) p.y = canvas.height; if (p.y > canvas.height) p.y = 0;
-      p.a += p.s;
-      const alpha = (Math.sin(p.a) + 1) / 2 * 0.5 + 0.15;
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(160, 160, 220, ${alpha})`; ctx.fill();
-    }
-    for (let i = 0; i < particles.length; i++)
-      for (let j = i + 1; j < particles.length; j++) {
-        const dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y;
-        const dist = Math.sqrt(dx * dx + dy * dy);
-        if (dist < 140) {
-          ctx.beginPath(); ctx.moveTo(particles[i].x, particles[i].y); ctx.lineTo(particles[j].x, particles[j].y);
-          ctx.strokeStyle = `rgba(100, 100, 180, ${0.06 * (1 - dist / 140)})`;
-          ctx.lineWidth = 0.5; ctx.stroke();
-        }
-      }
-    requestAnimationFrame(drawParticles);
-  }
-  drawParticles();
-
-  document.querySelectorAll('.project').forEach(card => {
-    card.addEventListener('mousemove', e => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty('--mx', (e.clientX - rect.left) + 'px');
-      card.style.setProperty('--my', (e.clientY - rect.top) + 'px');
-    });
+function filterApps(filter) {
+  let visible = 0;
+  appCards.forEach(card => {
+    const cats = card.dataset.cat.split(" ");
+    const show = filter === "all" || cats.includes(filter);
+    card.style.display = show ? "" : "none";
+    if (show) visible++;
   });
-
-  // ===== LANGUAGE =====
-  const L = {
-    ru: {
-      tag: 'avebas.github.io',
-      subtitle: 'инди-разработчик',
-      aboutTitle: 'обо мне',
-      about1: 'пишу код, ковыряю Linux, делаю инструменты, которыми хочу пользоваться.',
-      about2: 'Python \u00b7 PyQt5 \u00b7 Telethon \u00b7 Arch Linux \u00b7 i3',
-      about3: 'проекты: юзербот и Telegram CLI клиент',
-      about4: 'люблю метал/рок: Gojira, Meshuggah, Deftones, Tool',
-      about5: 'tg: @avebas \u00b7 github: xl15kot',
-      projectsTitle: 'проекты',
-      loading: 'загрузка...',
-      feedbackTitle: 'связаться',
-      feedback1: 'нашёл баг? есть идея? напиши в TG-бота \u2014 всё приходит ко мне',
-      fbIdea: '\uD83D\uDCAC Предложить идею',
-      fbBug: '\uD83D\uDC1B Сообщить о баге',
-      fbQ: '\u2753 Задать вопрос',
-      github: 'github',
-      telegram: 'телеграм',
-      footer: '\u00a9 2026 AveBas',
-    },
-    en: {
-      tag: 'avebas.github.io',
-      subtitle: 'indie software developer',
-      aboutTitle: 'about',
-      about1: 'i write code, tinker with Linux, build tools i actually want to use.',
-      about2: 'Python \u00b7 PyQt5 \u00b7 Telethon \u00b7 Arch Linux \u00b7 i3',
-      about3: 'projects: userbot and Telegram CLI client',
-      about4: 'i love metal/rock: Gojira, Meshuggah, Deftones, Tool',
-      about5: 'tg: @avebas \u00b7 github: xl15kot',
-      projectsTitle: 'projects',
-      loading: 'loading...',
-      feedbackTitle: 'feedback',
-      feedback1: 'found a bug? have an idea? write to the TG bot \u2014 it all comes to me',
-      fbIdea: '\uD83D\uDCAC Suggest an idea',
-      fbBug: '\uD83D\uDC1B Report a bug',
-      fbQ: '\u2753 Ask a question',
-      github: 'github',
-      telegram: 'telegram',
-      footer: '\u00a9 2026 AveBas',
-    },
-  };
-
-  let currentLang = 'ru';
-
-  // ===== TYPEWRITER =====
-  function typeText(el, text, speed, cb) {
-    if (!el) { cb && cb(); return; }
-    let i = 0;
-    el.textContent = '';
-    const iv = setInterval(() => {
-      el.textContent += text[i++];
-      if (i >= text.length) { clearInterval(iv); cb && cb(); }
-    }, speed || 8);
+  if (countLabel) {
+    countLabel.textContent = filter === "all"
+      ? `${visible} проекта`
+      : `${visible} проекта в разделе`;
   }
+}
 
-  function typeStatic(lang, cb) {
-    const l = L[lang];
-    const lines = [
-      { el: document.getElementById('tag'), text: l.tag, delay: 0 },
-      { el: document.getElementById('subtitle'), text: l.subtitle, delay: 100 },
-      { el: document.getElementById('about-title'), text: l.aboutTitle, delay: 200 },
-      { el: document.getElementById('about-line1'), text: l.about1, delay: 300 },
-      { el: document.getElementById('about-line2'), text: l.about2, delay: 350 },
-      { el: document.getElementById('about-line3'), text: l.about3, delay: 400 },
-      { el: document.getElementById('about-line4'), text: l.about4, delay: 450 },
-      { el: document.getElementById('about-line5'), text: l.about5, delay: 500 },
-      { el: document.getElementById('projects-title'), text: l.projectsTitle, delay: 600 },
-    ];
-    for (const { el, text, delay } of lines) {
-      setTimeout(() => { typeText(el, text, 8); }, delay);
-    }
-  }
-
-  function typeFeedback() {
-    const l = L[currentLang];
-    const btns = [
-      { text: l.fbIdea, payload: 'idea' },
-      { text: l.fbBug, payload: 'bug' },
-      { text: l.fbQ, payload: 'question' },
-    ];
-
-    typeText(document.getElementById('feedback-title'), l.feedbackTitle, 8, () =>
-      typeText(document.getElementById('feedback-line1'), l.feedback1, 10, () => {
-        let i = 0;
-        function add() {
-          if (i >= btns.length) { typeLinks(); return; }
-          const a = document.createElement('a');
-          a.href = 'https://t.me/avebas_support_bot?start=' + btns[i].payload;
-          a.target = '_blank';
-          a.className = 'fb-btn';
-          a.dataset.fb = ['idea', 'bug', 'q'][i];
-          document.getElementById('feedback-btns').appendChild(a);
-          typeText(a, btns[i].text, 10, () => { i++; setTimeout(add, 40); });
-        }
-        add();
-      })
-    );
-  }
-
-  function typeLinks() {
-    const l = L[currentLang];
-    const items = [
-      { href: 'https://github.com/xl15kot', text: l.github },
-      { href: 'https://t.me/avebas', text: l.telegram },
-    ];
-    let i = 0;
-    function add() {
-      if (i >= items.length) {
-        typeText(document.getElementById('footer'), l.footer, 20);
-        return;
-      }
-      const a = document.createElement('a');
-      a.href = items[i].href; a.target = '_blank';
-      a.dataset.link = ['github', 'telegram'][i];
-      document.getElementById('links').appendChild(a);
-      typeText(a, items[i].text, 10, () => { i++; setTimeout(add, 40); });
-    }
-    add();
-  }
-
-  function fetchProjects() {
-    const container = document.getElementById('projects');
-
-    // Try cache first
-    const cached = localStorage.getItem('gh_projects');
-    if (cached) {
-      try {
-        const data = JSON.parse(cached);
-        if (Array.isArray(data.repos) && Date.now() - data.ts < 300000) { // 5 min cache
-          renderProjects(data.repos, data.relReborn, data.relPybot);
-          return;
-        }
-      } catch {}
-      localStorage.removeItem('gh_projects');
-    }
-
-    const repoNames = ['T.UserBot_Reborn', 'PyBotGram'];
-
-    Promise.all([
-      fetch('https://api.github.com/users/xl15kot/repos?sort=updated&per_page=10').then(r => r.json()),
-      fetch('https://api.github.com/repos/xl15kot/T.UserBot_Reborn/releases?per_page=3').then(r => r.json()).catch(() => []),
-      fetch('https://api.github.com/repos/xl15kot/PyBotGram/releases?per_page=3').then(r => r.json()).catch(() => []),
-    ]).then(([repos, relReborn, relPybot]) => {
-      if (!Array.isArray(repos)) throw new Error('invalid repos response');
-      try { localStorage.setItem('gh_projects', JSON.stringify({ ts: Date.now(), repos, relReborn, relPybot })); } catch {}
-      renderProjects(repos, relReborn, relPybot);
-    }).catch(() => {
-      const el = document.getElementById('loading-text');
-      if (el) el.textContent = '\u041d\u0435 \u0443\u0434\u0430\u043b\u043e\u0441\u044c \u0437\u0430\u0433\u0440\u0443\u0437\u0438\u0442\u044c (\u043b\u0438\u043c\u0438\u0442 API). \u041f\u043e\u043f\u0440\u043e\u0431\u0443\u0439 \u043f\u043e\u0437\u0436\u0435.';
-      setTimeout(() => typeFeedback(), 1000);
-    });
-  }
-
-  function renderProjects(repos, relReborn, relPybot) {
-    const container = document.getElementById('projects');
-    const now = Date.now();
-    const releaseMap = { 'T.UserBot_Reborn': relReborn, 'PyBotGram': relPybot };
-    const loadingEl = document.getElementById('loading-text');
-    if (loadingEl) loadingEl.remove();
-    const repoNames = ['T.UserBot_Reborn', 'PyBotGram'];
-
-    let delay = 0;
-    for (const repo of repos) {
-      if (!repoNames.includes(repo.name)) continue;
-      const pushed = new Date(repo.pushed_at);
-      const isActive = (now - pushed) / 86400000 < 90;
-      const lang = repo.language || '\u2014';
-      const desc = repo.description || '';
-      let releasesHtml = '';
-      const rels = releaseMap[repo.name] || [];
-      if (rels.length > 0) {
-        releasesHtml = rels.map((r, i) => {
-          const d = new Date(r.published_at || r.created_at);
-          const dateStr = d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' });
-          return `<div class="${i === 0 ? 'release latest' : ''}">
-            <span class="release-tag">${r.tag_name}</span>
-            <span class="release-date">${dateStr}</span>
-            ${i === 0 ? '<span class="badge-latest">latest</span>' : ''}
-          </div>`;
-        }).join('');
-      }
-      const card = document.createElement('div');
-      card.className = 'project minimized';
-      card.innerHTML = `
-        <h3><a href="${repo.html_url}" target="_blank">${repo.name}</a></h3>
-        <p id="card-desc-${repo.name}"></p>
-        <div class="meta">
-          <span class="lang-tag">${lang}</span>
-          <span class="status ${isActive ? 'active' : 'stale'}">${isActive ? 'active' : 'stale'}</span>
-          <span class="date">${pushed.toLocaleDateString('ru-RU', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
-        </div>
-        ${releasesHtml ? `<div class="release">${releasesHtml}</div>` : ''}
-      `;
-      container.appendChild(card);
-      setTimeout(() => {
-        card.classList.remove('minimized');
-        card.classList.add('expanded');
-        typeText(document.getElementById(`card-desc-${repo.name}`), desc || 'no description', 8);
-      }, delay);
-      delay += 200;
-    }
-    setTimeout(() => typeFeedback(), delay + 300);
-  }
-
-  function updateLang(lang) {
-    const l = L[lang];
-
-    const items = [
-      { id: 'tag', text: l.tag, delay: 0 },
-      { id: 'subtitle', text: l.subtitle, delay: 60 },
-      { id: 'about-title', text: l.aboutTitle, delay: 120 },
-      { id: 'about-line1', text: l.about1, delay: 180 },
-      { id: 'about-line2', text: l.about2, delay: 210 },
-      { id: 'about-line3', text: l.about3, delay: 240 },
-      { id: 'about-line4', text: l.about4, delay: 270 },
-      { id: 'about-line5', text: l.about5, delay: 300 },
-      { id: 'projects-title', text: l.projectsTitle, delay: 360 },
-      { id: 'feedback-title', text: l.feedbackTitle, delay: 420 },
-      { id: 'feedback-line1', text: l.feedback1, delay: 480 },
-      { id: 'footer', text: l.footer, delay: 660 },
-    ];
-
-    const fbMap = { idea: l.fbIdea, bug: l.fbBug, q: l.fbQ };
-    const linkMap = { github: l.github, telegram: l.telegram };
-
-    // Instant clear
-    items.forEach(({ id }) => { const el = document.getElementById(id); if (el) el.textContent = ''; });
-    document.querySelectorAll('[data-fb]').forEach(el => el.textContent = '');
-    document.querySelectorAll('[data-link]').forEach(el => el.textContent = '');
-
-    // Type all in parallel with staggered delays
-    items.forEach(({ id, text, delay }) => {
-      setTimeout(() => typeText(document.getElementById(id), text, 8), delay);
-    });
-
-    const fbEls = document.querySelectorAll('[data-fb]');
-    const fbTexts = [l.fbIdea, l.fbBug, l.fbQ];
-    fbEls.forEach((el, i) => setTimeout(() => typeText(el, fbTexts[i], 8), 520 + i * 30));
-
-    const linkEls = document.querySelectorAll('[data-link]');
-    const linkTexts = [l.github, l.telegram];
-    linkEls.forEach((el, i) => setTimeout(() => typeText(el, linkTexts[i], 8), 620 + i * 30));
-  }
-
-  // ===== LANGUAGE SWITCH =====
-  document.querySelectorAll('.lang-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      if (btn.dataset.lang === currentLang) return;
-      currentLang = btn.dataset.lang;
-      document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === currentLang));
-      updateLang(currentLang);
-    });
+navButtons.forEach(btn => {
+  btn.addEventListener("click", () => {
+    navButtons.forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    filterApps(btn.dataset.filter);
   });
+});
 
-  // ===== INIT =====
-  typeStatic('ru');
-  fetchProjects();
+function openApp(name) {
+  if (name === "pybotgram") {
+    window.open("https://github.com/xl15kot/PyBotGram", "_blank", "noopener");
+  }
+}
+
+appCards.forEach(card => {
+  card.addEventListener("click", e => {
+    if (e.target.closest("button") || e.target.closest("a")) return;
+    openApp(card.dataset.app);
+  });
+});
 </script>
-
 </body>
 </html>
