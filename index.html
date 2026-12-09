@@ -137,6 +137,11 @@ body:not(.light) .switch .knob { left: 21px; background: var(--bg); }
   border: 1px solid var(--warn);
   background: transparent;
 }
+.tag.collab {
+  color: var(--cmd); font-family: var(--font);
+  border: 1px solid var(--cmd);
+  background: transparent;
+}
 .app-footer {
   display: flex; align-items: center; gap: 12px;
   padding-top: 12px; border-top: 1px solid var(--border);
@@ -203,6 +208,25 @@ body:not(.light) .switch .knob { left: 21px; background: var(--bg); }
   </div>
 
   <div class="grid" id="appGrid">
+    <article class="app-card" data-app="aveos" data-cat="desktop">
+      <div class="app-icon">A</div>
+      <div class="app-title-row">
+        <span class="app-title">AveOS</span>
+        <span class="app-version">неизвестно</span>
+        <span class="tag dev">в разработке</span>
+        <span class="tag collab">Коллаборация с SudNap</span>
+      </div>
+      <p class="app-desc">
+        Неизвестно.
+      </p>
+      <div class="app-tags">
+        <span class="tag">неизвестно</span>
+      </div>
+      <div class="app-footer">
+        <span class="meta">Неизвестно</span>
+      </div>
+    </article>
+
 
     <article class="app-card" data-app="halflife" data-cat="repacks desktop">
       <div class="app-icon" style="padding:0;overflow:hidden;background:#4ADE80;">
