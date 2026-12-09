@@ -199,9 +199,38 @@ body:not(.light) .switch .knob { left: 21px; background: var(--bg); }
     <button class="active" data-filter="all">Все</button>
     <button data-filter="desktop">Desktop</button>
     <button data-filter="telegram">Telegram</button>
+    <button data-filter="repacks">Репаки</button>
   </div>
 
   <div class="grid" id="appGrid">
+
+    <article class="app-card" data-app="halflife" data-cat="repacks desktop">
+      <div class="app-icon" style="padding:0;overflow:hidden;">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;display:block;">
+          <rect width="48" height="48" fill="#4ADE80"/>
+          <text x="24" y="31" text-anchor="middle" font-size="30" font-weight="800" fill="#0C0C0D" font-family="Arial Black, Arial, sans-serif">H</text>
+        </svg>
+      </div>
+      <div class="app-title-row">
+        <span class="app-title">Half-Life 1</span>
+        <span class="app-version">repack</span>
+      </div>
+      <p class="app-desc">
+        Чистый репак Half-Life 1 на Xash3D FWGS: оригинальные исходники,
+        WASD по умолчанию, аккуратное меню и готовые сборки под Windows и Linux.
+      </p>
+      <div class="app-tags">
+        <span class="tag">xash3d</span>
+        <span class="tag">hl1</span>
+        <span class="tag">windows</span>
+        <span class="tag">linux</span>
+      </div>
+      <div class="app-footer">
+        <span class="meta">Windows · Linux</span>
+        <a class="btn-soft" href="https://t.me/PiratByxta228/5" target="_blank" rel="noopener">Скачать</a>
+      </div>
+    </article>
+
 
     <article class="app-card" data-app="avebot" data-cat="desktop telegram">
       <div class="app-icon">A</div>
@@ -339,6 +368,8 @@ function openApp(name) {
     window.open("https://github.com/xl15kot/PyBotGram", "_blank", "noopener");
   } else if (name === "avescreen") {
     window.open("https://github.com/xl15kot/AveScreen", "_blank", "noopener");
+  } else if (name === "halflife") {
+    window.open("https://t.me/PiratByxta228/5", "_blank", "noopener");
   }
 }
 
