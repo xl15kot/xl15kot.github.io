@@ -142,6 +142,11 @@ body:not(.light) .switch .knob { left: 21px; background: var(--bg); }
   border: 1px solid var(--cmd);
   background: transparent;
 }
+.tag.frozen {
+  color: var(--err); font-family: var(--font);
+  border: 1px solid var(--err);
+  background: transparent;
+}
 .app-footer {
   display: flex; align-items: center; gap: 12px;
   padding-top: 12px; border-top: 1px solid var(--border);
@@ -205,76 +210,10 @@ body:not(.light) .switch .knob { left: 21px; background: var(--bg); }
     <button data-filter="desktop">Desktop</button>
     <button data-filter="telegram">Telegram</button>
     <button data-filter="repacks">Репаки</button>
+    <button data-filter="frozen">Замороженные</button>
   </div>
 
   <div class="grid" id="appGrid">
-    <article class="app-card" data-app="aveos" data-cat="desktop">
-      <div class="app-icon" style="padding:0;overflow:hidden;">
-        <img src="aveos-icon.jpg" alt="AveOS" style="width:100%;height:100%;object-fit:cover;display:block;">
-      </div>
-      <div class="app-title-row">
-        <span class="app-title">AveOS</span>
-        <span class="tag dev">в разработке</span>
-        <span class="tag collab">Коллаборация с SudNap</span>
-      </div>
-      <p class="app-desc">
-        Неизвестно.
-      </p>
-      <div class="app-tags">
-        <span class="tag">неизвестно</span>
-      </div>
-      <div class="app-footer">
-        <span class="meta">Неизвестно</span>
-      </div>
-    </article>
-
-
-    <article class="app-card" data-app="halflife" data-cat="repacks desktop">
-      <div class="app-icon" style="padding:0;overflow:hidden;background:#4ADE80;">
-        <img src="halflife-icon.ico" alt="Half-Life 1" style="width:100%;height:100%;object-fit:contain;display:block;image-rendering:pixelated;">
-      </div>
-      <div class="app-title-row">
-        <span class="app-title">Half-Life 1</span>
-        <span class="app-version">repack</span>
-      </div>
-      <p class="app-desc">
-        Чистый репак Half-Life 1 на Xash3D FWGS. Для совместимости с новыми версиями Windows.<br>
-        * Кто на Linux запускайте через Wine.
-      </p>
-      <div class="app-tags">
-        <span class="tag">xash3d</span>
-        <span class="tag">hl1</span>
-        <span class="tag">windows</span>
-      </div>
-      <div class="app-footer">
-        <span class="meta">Windows</span>
-        <a class="btn-soft" href="https://t.me/PiratByxta228/5" target="_blank" rel="noopener">Скачать</a>
-      </div>
-    </article>
-
-
-    <article class="app-card" data-app="avebot" data-cat="desktop telegram">
-      <div class="app-icon">A</div>
-      <div class="app-title-row">
-        <span class="app-title">AveBot</span>
-        <span class="app-version">v1.0</span>
-        <span class="tag dev">в разработке</span>
-      </div>
-      <p class="app-desc">
-        Telegram-бот с модульной системой команд, статистикой вызовов
-        и чистым интерфейсом на PyQt5. Светлая, тёмная и системная темы.
-      </p>
-      <div class="app-tags">
-        <span class="tag">python</span>
-        <span class="tag">pyqt5</span>
-        <span class="tag">telegram</span>
-        <span class="tag">desktop</span>
-      </div>
-      <div class="app-footer">
-        <span class="meta">Windows · Linux</span>
-      </div>
-    </article>
-
     <article class="app-card" data-app="avescreen" data-cat="desktop">
       <div class="app-icon" style="padding:0;overflow:hidden;"><img src="avescreen-icon.png" alt="AveScreen" style="width:100%;height:100%;object-fit:cover;display:block;"></div>
       <div class="app-title-row">
@@ -320,7 +259,53 @@ body:not(.light) .switch .knob { left: 21px; background: var(--bg); }
         <a class="btn-soft" href="https://github.com/xl15kot/PyBotGram" target="_blank" rel="noopener">GitHub</a>
       </div>
     </article>
+  </div>
 
+  <div class="grid" id="frozenGrid" style="display:none;">
+    <article class="app-card" data-app="aveos" data-cat="desktop">
+      <div class="app-icon" style="padding:0;overflow:hidden;">
+        <img src="aveos-icon.jpg" alt="AveOS" style="width:100%;height:100%;object-fit:cover;display:block;">
+      </div>
+      <div class="app-title-row">
+        <span class="app-title">AveOS</span>
+        <span class="tag dev">в разработке</span>
+        <span class="tag collab">Коллаборация с SudNap</span>
+        <span class="tag frozen">не обновляется</span>
+      </div>
+      <p class="app-desc">
+        Неизвестно.
+      </p>
+      <div class="app-tags">
+        <span class="tag">неизвестно</span>
+      </div>
+      <div class="app-footer">
+        <span class="meta">Неизвестно</span>
+      </div>
+    </article>
+
+    <article class="app-card" data-app="halflife" data-cat="repacks desktop">
+      <div class="app-icon" style="padding:0;overflow:hidden;background:#4ADE80;">
+        <img src="halflife-icon.ico" alt="Half-Life 1" style="width:100%;height:100%;object-fit:contain;display:block;image-rendering:pixelated;">
+      </div>
+      <div class="app-title-row">
+        <span class="app-title">Half-Life 1</span>
+        <span class="app-version">repack</span>
+        <span class="tag frozen">не обновляется</span>
+      </div>
+      <p class="app-desc">
+        Чистый репак Half-Life 1 на Xash3D FWGS. Для совместимости с новыми версиями Windows.<br>
+        * Кто на Linux запускайте через Wine.
+      </p>
+      <div class="app-tags">
+        <span class="tag">xash3d</span>
+        <span class="tag">hl1</span>
+        <span class="tag">windows</span>
+      </div>
+      <div class="app-footer">
+        <span class="meta">Windows</span>
+        <a class="btn-soft" href="https://t.me/PiratByxta228/5" target="_blank" rel="noopener">Скачать</a>
+      </div>
+    </article>
   </div>
 </main>
 
@@ -358,12 +343,25 @@ if (prefersDark) {
 }
 
 const navButtons = document.querySelectorAll(".nav button");
-const appCards = [...document.querySelectorAll(".app-card")];
+const appGrid = document.getElementById("appGrid");
+const frozenGrid = document.getElementById("frozenGrid");
+const mainCards = [...appGrid.querySelectorAll(".app-card")];
+const frozenCards = [...frozenGrid.querySelectorAll(".app-card")];
+const allCards = [...mainCards, ...frozenCards];
 const countLabel = document.getElementById("countLabel");
 
 function filterApps(filter) {
+  if (filter === "frozen") {
+    appGrid.style.display = "none";
+    frozenGrid.style.display = "";
+    frozenCards.forEach(card => { card.style.display = ""; });
+    if (countLabel) countLabel.textContent = `${frozenCards.length} проекта`;
+    return;
+  }
+  frozenGrid.style.display = "none";
+  appGrid.style.display = "";
   let visible = 0;
-  appCards.forEach(card => {
+  mainCards.forEach(card => {
     const cats = card.dataset.cat.split(" ");
     const show = filter === "all" || cats.includes(filter);
     card.style.display = show ? "" : "none";
@@ -394,7 +392,7 @@ function openApp(name) {
   }
 }
 
-appCards.forEach(card => {
+allCards.forEach(card => {
   card.addEventListener("click", e => {
     if (e.target.closest("button") || e.target.closest("a")) return;
     openApp(card.dataset.app);
